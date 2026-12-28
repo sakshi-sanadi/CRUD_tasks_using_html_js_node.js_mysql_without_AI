@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Display & Dialog Functions Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; line-height: 1.6; }
+    button { padding: 8px 14px; margin: 5px 5px 5px 0; cursor: pointer; }
+    .box { padding: 15px; border: 1px solid #ccc; border-radius: 6px; margin-top: 15px; background: #f9f9f9; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Dialog Functions</h2>
+
+  <!-- Buttons to trigger each function -->
+  <button onclick="showInElement()">1. Display in HTML (textContent)</button>
+  <button onclick="showRichHTML()">2. Display Rich HTML (innerHTML)</button>
+  <button onclick="showInConsole()">3. Log to Console</button>
+  <button onclick="showAlert()">4. Trigger alert()</button>
+  <button onclick="askConfirm()">5. Trigger confirm()</button>
+  <button onclick="askPrompt()">6. Trigger prompt()</button>
+  <button onclick="showFunctionCode()">7. Display Function Code</button>
+
+  <!-- Output area on the webpage -->
+  <div class="box">
+    <strong>Output Screen:</strong>
+    <p id="output">Click any button above to see the result here...</p>
+  </div>
+
+  <script>
+    const outputEl = document.getElementById("output");
+
+    // 1. textContent: Safe plain text output inside an HTML tag
+    function showInElement() {
+      const message = "Hello! This was displayed using textContent.";
+      outputEl.textContent = message;
+    }
+
+    // 2. innerHTML: Renders HTML tags inside the element
+    function showRichHTML() {
+      outputEl.innerHTML = "This is <b>bold</b> and <span style='color: green;'>green</span> using <code>innerHTML</code>.";
+    }
+
+    // 3. console.log(): Prints to browser DevTools (Press F12 -> Console)
+    function showInConsole() {
+      const data = { status: "Success", timestamp: new Date().toLocaleTimeString() };
+      console.log("Console Output:", data);
+      outputEl.textContent = "Check your browser Console (F12) to see the logged object!";
+    }
+
+    // 4. alert(): Simple one-way pop-up box
+    function showAlert() {
+      alert("This is a basic alert() pop-up!");
+      outputEl.textContent = "You closed the alert box.";
+    }
+
+    // 5. confirm(): Returns true (OK) or false (Cancel)
+    function askConfirm() {
+      const userChoice = confirm("Do you want to save these changes?");
+      if (userChoice) {
+        outputEl.textContent = "Result: true (User clicked OK)";
+      } else {
+        outputEl.textContent = "Result: false (User clicked Cancel)";
+      }
+    }
+
+    // 6. prompt(): Collects text input and converts numbers if needed
+    function askPrompt() {
+      const userName = prompt("What is your name?", "Developer");
+      
+      // Check if user clicked Cancel (null) or left it empty
+      if (userName === null || userName.trim() === "") {
+        outputEl.textContent = "Prompt canceled or left empty.";
+        return;
+      }
+
+      const ageInput = prompt("Enter your age (to practice number conversion):", "21");
+      const nextYearAge = Number(ageInput) + 1; // Convert string to number
+
+      outputEl.textContent = `Hi ${userName}! Next year you will be ${nextYearAge} years old.`;
+    }
+
+    // 7. toString(): Displays the source code of a function itself
+    function showFunctionCode() {
+      outputEl.textContent = askConfirm.toString();
+    }
+  </script>
+
+</body>
+</html>

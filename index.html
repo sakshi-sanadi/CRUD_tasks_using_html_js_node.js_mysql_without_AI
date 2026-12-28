@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User CRUD Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">MySQL User Management</p>
+                <h1>User CRUD Manager</h1>
+                <p>Create, view, update and delete registrations from one page.</p>
+            </div>
+            <button class="button secondary" id="refreshButton" type="button">Refresh users</button>
+        </header>
+
+        <nav class="tabs" aria-label="CRUD sections">
+            <button class="tab active" data-view="create" type="button">Create</button>
+            <button class="tab" data-view="retrieve" type="button">Retrieve</button>
+            <button class="tab" data-view="update" type="button">Update</button>
+            <button class="tab" data-view="delete" type="button">Delete</button>
+        </nav>
+
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+        <section class="panel active" id="createPanel">
+            <h2>Register a user</h2>
+            <form id="createForm" novalidate>
+                <div class="form-grid">
+                    <label>First name<input name="firstName" autocomplete="given-name" required></label>
+                    <label>Last name<input name="lastName" autocomplete="family-name" required></label>
+                    <label>Email ID<input name="email" type="email" autocomplete="email" required></label>
+                    <label>Password<input name="password" type="password" autocomplete="new-password" required></label>
+                </div>
+                <div class="form-actions"><button class="button" type="submit">Create user</button></div>
+            </form>
+        </section>
+
+        <section class="panel" id="retrievePanel">
+            <div class="section-heading"><h2>Registered users</h2><span id="userCount" class="count">0 users</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="updatePanel">
+            <h2>Update a user</h2>
+            <label class="select-label">Select user
+                <select id="updateUserSelect"><option value="">Choose a user</option></select>
+            </label>
+            <form id="updateForm" novalidate>
+                <div class="form-grid">
+                    <label>First name<input name="firstName" required></label>
+                    <label>Last name<input name="lastName" required></label>
+                    <label>Email ID<input name="email" type="email" required></label>
+                    <label>New password <small>(leave blank to keep)</small><input name="password" type="password"></label>
+                </div>
+                <div class="form-actions"><button class="button" type="submit">Update user</button></div>
+            </form>
+        </section>
+
+        <section class="panel" id="deletePanel">
+            <h2>Delete a user</h2>
+            <p class="muted">This action cannot be undone.</p>
+            <label class="select-label">Select user
+                <select id="deleteUserSelect"><option value="">Choose a user</option></select>
+            </label>
+            <button class="button danger" id="deleteButton" type="button">Delete selected user</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
